@@ -84,7 +84,7 @@ class World2D:
         if (n//14) % 2 == 0:
             for a, b in s.beac:
                 x, y = (a-bx) % wst, b-OY
-                if x < W+20 and y > -10: cv2.circle(fr, (int(x), int(y)), 4, (.15, .12, 1.), -1); g = fr[max(int(y)-22, 0):int(y)+22, max(int(x)-22, 0):int(x)+22]; g += F([.02, .02, .14])
+                if x < W+20 and y > -10: cv2.circle(fr, (int(x), int(y)), 4, (.15, .12, 1.), -1); ya, xa = max(int(y)-22, 0), max(int(x)-22, 0); g = fr[ya:int(y)+22, xa:int(x)+22]; gy, gx = np.mgrid[ya:ya+g.shape[0], xa:xa+g.shape[1]]; g += F(np.exp(-((gx-x)**2+(gy-y)**2)/70.))[..., None]*F([.05, .05, .45])
         # lampu jalan
         ph = d*n*STEP; heads = []
         for k in range(int((SU[0]-ph)/LAMP)-2, int((SU[-1]-ph)/LAMP)+3):
